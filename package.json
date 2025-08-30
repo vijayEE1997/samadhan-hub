@@ -4,15 +4,15 @@
   "description": "Samadhan Hub - Agnivirya Ancient Modern Wellness Platform",
   "main": "api/server.js",
   "scripts": {
-    "dev": "npm run dev:start",
-    "dev:start": "cross-env NODE_ENV=development APP_MODE=dev concurrently \"npm run server:dev\" \"npm run client:dev\"",
-    "dev:server": "cross-env NODE_ENV=development APP_MODE=dev npm run server:dev",
-    "dev:client": "npm run client:dev",
+    "dev": "node init && npm run dev:start",
+    "dev:start": "node init && cross-env NODE_ENV=development APP_MODE=dev concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "dev:server": "node init && cross-env NODE_ENV=development APP_MODE=dev npm run server:dev",
+    "dev:client": "node init && npm run client:dev",
     "prod": "npm run prod:start",
     "prod:start": "cross-env NODE_ENV=production APP_MODE=prod npm run server:start",
     "prod:build": "npm run client:build",
-    "build": "npm run client:build",
-    "start": "npm run server:start",
+    "build": "node init && npm run client:build",
+    "start": "node init && npm run server:start",
     "server:dev": "nodemon api/server.js",
     "server:start": "node api/server.js",
     "client:dev": "cd client-agnivirya && npm run dev",
@@ -46,7 +46,7 @@
     "reset": "npm run clean && npm run install:all && npm run build",
     "env:setup": "if [ ! -f .env ]; then cp env.template .env && echo 'Created .env from template'; else echo '.env already exists'; fi",
     "env:validate": "node -e \"require('dotenv').config(); const required = ['PORT', 'NODE_ENV']; const missing = required.filter(key => !process.env[key]); if (missing.length > 0) { console.error('Missing required env vars:', missing); process.exit(1); } else { console.log('Environment validation passed'); }\"",
-    "dev:check": "npm run env:validate && npm run dev"
+    "dev:check": "node init && npm run env:validate && npm run dev"
   },
   "keywords": [
     "react",
